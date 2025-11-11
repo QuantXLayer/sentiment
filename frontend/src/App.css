@@ -1,0 +1,757 @@
+/* Global styles for full height and scroll control */
+* {
+  box-sizing: border-box; /* Apply border-box to all elements for consistent sizing */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Prevent default browser scrolling */
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, video, canvas {
+  max-width: 100%; /* Ensure media scales down responsively */
+  height: auto; /* Maintain aspect ratio */
+  display: block; /* Remove extra space below block-level media */
+}
+
+.dashboard {
+  display: flex;
+  height: 100vh; 
+  background-color: #f5f6fa;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #2c3e50;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 12px 15px;
+  margin: 5px 0;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.sidebar li:hover, .sidebar li.active {
+  background-color: #34495e;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar li.active a {
+  font-weight: bold;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px; /* Consistent outer padding for the dashboard content */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  overscroll-behavior-y: contain;
+  overflow-anchor: none;
+  width: 100%; /* Ensure it takes full available width */
+  max-width: none; /* Remove any max-width constraint */
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  overflow-x: hidden; /* Ensure horizontal overflow is hidden */
+  flex-wrap: wrap; /* Allow items to wrap to the next line */
+  min-width: 0; /* Allow header to shrink below content size */
+}
+
+.top-header {
+  display: flex;
+  justify-content: flex-end; /* Align items to the right */
+  align-items: center;
+  gap: 15px; /* Space between search, user, and notifications */
+  margin-bottom: 20px; /* Space between top-header and dashboard-header */
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px; /* Ensure there's still a margin after the dashboard-header */
+  flex-shrink: 0;
+}
+
+.dashboard-header h1 {
+  font-size: 2.2em;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.right-header-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background-color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.widgets {
+  display: none; /* Temporarily hide to ensure .dashboard-grid takes effect */
+}
+
+.widget {
+  background-color: white;
+  padding: 16px; /* Consistent internal padding for each widget (p-4 equivalent) */
+  border-radius: 0.375rem; /* Rounded corners */
+  width: 100%; /* Ensure widget fills its grid cell width */
+  height: 100%; /* Ensure widget fills its grid cell height for equal heights */
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Allow widgets to shrink below their content size if necessary */
+  overflow: hidden; /* Ensure content does not overflow widget boundaries */
+  box-sizing: border-box; /* Ensure padding and border are included in element's total width and height */
+}
+
+.widget h2 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.chart-container {
+  width: 100%;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden; /* Ensure chart content does not overflow its container */
+  flex-shrink: 0; /* Prevent charts from shrinking excessively */
+}
+
+.chart-container canvas {
+  max-width: 100%; /* Ensure canvas scales down within its container */
+  height: auto; /* Maintain aspect ratio */
+  display: block; /* Remove extra space below canvas */
+}
+
+.sentiment-overview .chart-container {
+  max-height: 250px;
+  margin: 0 auto 20px auto;
+}
+
+.sentiment-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sentiment-legend p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.positive {
+  background-color: #2ecc71;
+}
+
+.dot.neutral {
+  background-color: #f1c40f;
+}
+
+.dot.negative {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.sentiment-overview {
+  grid-column: 1; /* Place in the first column */
+  grid-row: 1; /* Place in the first row */
+  min-height: 350px; /* Ensure a consistent minimum height */
+  min-width: 0; /* Allow the grid item to shrink below its content size */
+}
+
+.sentiment-over-time {
+  grid-column: 2; /* Place in the second column */
+  grid-row: 1; /* Place in the first row */
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  justify-content: flex-start; /* Changed from space-between */
+  flex-shrink: 0;
+  min-width: 0; /* Allow the grid item to shrink below its content size */
+}
+
+.sentiment-over-time .chart-container {
+  /* Removed margin-top: auto; and margin-bottom: auto; */
+}
+
+.live-feedback {
+  grid-column: 1; /* Place in the first column */
+  grid-row: 2; /* Place in the second row */
+  min-height: 300px; /* Ensure a reasonable minimum height */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  min-width: 0; /* Allow the grid item to shrink below its content size */
+}
+
+.total-messages {
+  grid-column: 2; /* Place in the second column */
+  grid-row: 2; /* Place in the second row */
+  padding: 1.5rem; /* Unified padding with other widgets */
+  min-height: 350px; /* Ensure a consistent minimum height for this widget */
+  min-width: 0; /* Allow the grid item to shrink below its content size */
+}
+
+.total-messages h2 {
+  margin-bottom: 20px; /* Reverted to original margin */
+}
+
+.total-messages .message-count {
+  font-size: 48px; /* Reverted to original font-size */
+  text-align: center;
+  margin-top: 20px; /* Reverted to original margin-top */
+}
+
+.live-feedback h2 {
+  margin-bottom: 15px;
+}
+
+.live-feedback .feedback-form {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center; /* Align items to the center */
+  width: 100%; /* Ensure the form takes full width */
+  align-self: stretch; /* Ensure the form stretches to full width in column flex container */
+  margin-top: 15px; /* Reduce space between the form and the title above */
+  max-width: 300px; /* Reduce the width of the input box section */
+  margin-left: auto; /* Center the form */
+  margin-right: auto; /* Center the form */
+}
+
+.live-feedback input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  flex: 1; /* Allow input to take up available space, grow, shrink, and have auto basis */
+  min-width: 0; /* Allow input to shrink below content size */
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.live-feedback button {
+  padding: 10px 15px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  height: 40px; /* Match the height of the input field for vertical alignment */
+  box-sizing: border-box; /* Ensure padding is included in the height calculation */
+}
+
+.live-feedback ul {
+  list-style: none; /* Remove bullet points */
+  padding: 0;
+  margin: 0;
+  flex: 1; /* Allow it to grow */
+  overflow-y: auto; /* Add scrollbar for long lists */
+  max-height: 400px; /* Increased max height for more visibility */
+  margin-top: 15px; /* Space between form and list */
+}
+
+.live-feedback li {
+  display: grid;
+  grid-template-columns: auto 1fr; /* Icon takes auto width, text takes remaining space */
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee; /* Separator for list items */
+  min-width: 0; /* Allow the grid item to shrink below its content size */
+  width: 100%; /* Ensure the list item takes full width */
+}
+
+.live-feedback li:last-child {
+  border-bottom: none; /* No separator for the last item */
+}
+
+.live-feedback li .icon {
+  margin-right: 10px;
+  font-size: 1.2em;
+  min-width: 20px; /* Ensure consistent icon alignment */
+  text-align: center;
+  display: inline-flex; /* Use flex to center content */
+  align-items: center;
+  justify-content: center;
+  width: 20px; /* Make icon container square */
+  height: 20px; /* Make icon container square */
+  border-radius: 50%; /* Make it circular */
+  color: white; /* Default icon color */
+}
+
+.live-feedback li .icon.positive {
+  background-color: #2ecc71; /* Green for positive */
+}
+
+.live-feedback li .icon.neutral {
+  background-color: #f1c40f; /* Yellow for neutral */
+}
+
+.live-feedback li .icon.negative {
+  background-color: #e74c3c; /* Red for negative */
+}
+
+.live-feedback li .icon.positive::before {
+  content: '✔';
+}
+
+.live-feedback li .icon.neutral::before {
+  content: '○';
+}
+
+.live-feedback li .icon.negative::before {
+  content: '✖';
+}
+
+.live-feedback li .feedback-text {
+  flex-grow: 1; /* Allow text to take available space */
+  flex-shrink: 1; /* Allow text to shrink */
+  overflow: hidden; /* Hide overflow content */
+  text-overflow: ellipsis; /* Add ellipsis for overflow text */
+  white-space: nowrap; /* Prevent text wrapping */
+  width: 100%; /* Ensure the text element takes up all available width */
+  display: block; /* Ensure it behaves as a block element for proper truncation */
+}
+
+.time-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  color: #7f8c8d;
+  font-size: 0.9em;
+  padding: 0 10px;
+  overflow-x: auto; /* Allow horizontal scrolling for long labels */
+  white-space: nowrap; /* Prevent labels from wrapping */
+}
+
+.analytics-page,
+.users-page {
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: none;
+  overflow: hidden; /* Ensure content stays within the box */
+}
+
+.analytics-page h2,
+.users-page h2 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.analytics-section,
+.user-list-section,
+.user-feedback-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: none;
+  margin-bottom: 20px;
+  overflow: hidden; /* Ensure content stays within the box */
+}
+
+.analytics-section h3,
+.user-list-section h3,
+.user-feedback-section h3 {
+  color: #34495e;
+  margin-bottom: 15px;
+}
+
+.chart-container-analytics {
+  width: 95%; /* Or a specific max-width */
+  height: 350px; /* Slightly increase height for more stability */
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.user-feedback-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.user-feedback-section li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-feedback-section small {
+  margin-left: auto;
+  color: #7f8c8d;
+}
+
+.user-feedback-section button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.user-feedback-section button:hover {
+  background-color: #2980b9;
+}
+
+.sentiment-overview,
+.total-messages,
+.sentiment-over-time {
+  height: auto; /* Ensure these widgets determine their height naturally */
+}
+
+.full-width-widget {
+  grid-column: 1 / -1;
+}
+
+.feedback-and-sentiment-container {
+  /* Removed */
+}
+
+.feedback-and-sentiment-container > .widget {
+  /* Removed */
+}
+
+/* New styles for Sentiment Trend By Keyword/Product */
+.sentiment-trend-by-keyword-page {
+  padding: 20px;
+}
+
+.sentiment-trend-by-keyword-page h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.sentiment-trend-by-keyword-page .search-input-group {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  gap: 10px; /* Space between input and button */
+}
+
+.sentiment-trend-by-keyword-page .search-input-group input[type="text"] {
+  width: 400px; /* Adjust as needed */
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.sentiment-trend-by-keyword-page .search-input-group button {
+  padding: 12px 25px;
+  background-color: #007bff; /* Primary blue color */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.sentiment-trend-by-keyword-page .search-input-group button:hover {
+  background-color: #0056b3;
+}
+
+.sentiment-trend-by-keyword-page .loading, 
+.sentiment-trend-by-keyword-page .error-message, 
+.sentiment-trend-by-keyword-page p {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 1.1em;
+  color: #555;
+}
+
+.sentiment-trend-by-keyword-page .error-message {
+  color: #dc3545; /* Red for errors */
+}
+
+.sentiment-trend-by-keyword-page .chart-container-analytics {
+  width: 80%; /* Adjust chart width */
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Top & Bottom Products Page */
+.top-bottom-products-page {
+  padding: 20px;
+}
+
+.top-bottom-products-page h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.top-bottom-products-page .product-list-container {
+  display: flex;
+  justify-content: space-around;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.top-bottom-products-page .top-positive-products, 
+.top-bottom-products-page .top-negative-products {
+  flex: 1;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.top-bottom-products-page h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.top-bottom-products-page ul {
+  list-style: none;
+  padding: 0;
+}
+
+.top-bottom-products-page li {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  padding: 10px;
+  font-size: 0.95em;
+}
+
+.top-bottom-products-page .top-positive-products li {
+  border-left: 5px solid #2ecc71;
+}
+
+.top-bottom-products-page .top-negative-products li {
+  border-left: 5px solid #e74c3c;
+}
+
+/* User Sentiment Profiles Page */
+.user-sentiment-profiles-page {
+  padding: 20px;
+  min-height: calc(100vh - 120px); /* Adjust based on header/footer height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+}
+
+.user-sentiment-profiles-page h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* Reusing chart-container-analytics for consistency */
+
+/* Sentiment by Brand Page */
+.sentiment-by-brand-page {
+  padding: 20px;
+}
+
+.sentiment-by-brand-page h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.sentiment-by-brand-page .brand-charts-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.sentiment-by-brand-page .brand-chart-card {
+  flex: 0 0 calc(33% - 30px); /* Approx 3 cards per row */
+  max-width: 350px; /* Max width for each chart */
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.sentiment-by-brand-page .brand-chart-card h3 {
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.sentiment-by-brand-page .brand-chart-card canvas {
+  max-height: 250px; /* Smaller charts for individual brands */
+  max-width: 100%; /* Ensure canvas scales down within its container */
+  height: auto; /* Maintain aspect ratio */
+  display: block; /* Remove extra space below canvas */
+}
+
+/* General chart container styles (might already exist in App.css) */
+.chart-container-analytics {
+  width: 95%; /* Or a specific max-width */
+  margin: 0 auto;
+  position: relative; /* For responsiveness of charts */
+}
+
+/* Adjustments for Doughnut/Pie charts to make them larger */
+.chart-container-analytics canvas {
+  max-height: 600px; /* Limit height for better aspect ratio */
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr); /* Default single column for small screens */
+  gap: 24px; /* Consistent 24px gap between widgets (gap-6 equivalent) */
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box; /* Ensure padding and border are included in element's total width and height */
+  place-items: stretch; /* Ensure all grid items stretch to fill their cells (both width and height) */
+}
+
+/* Medium screens and up - 2 columns */
+@media (min-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr); /* md:grid-cols-2 */
+  }
+}
+
+/* Large screens and up - 4 columns */
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 2fr; /* Make Sentiment Overview narrower and Sentiment Over Time wider */
+  }
+}
+
+/* Ensure the app container doesn't add extra padding */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  flex: 1; /* Allow search bar to grow and shrink, with auto basis */
+  flex-shrink: 1; /* Allow search bar to shrink if needed */
+  overflow: hidden; /* Hide overflowing content within the search bar */
+  min-width: 0; /* Allow search bar to shrink below content size */
+  align-items: center; /* Align items vertically in the center */
+}
+
+.search-bar input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  flex: 1; /* Allow input to grow, shrink, and have a flexible base width */
+  min-width: 0; /* Allow input to shrink below content size */
+  max-width: min(300px, 40%); /* Set maximum width to 300px or 40% of container */
+}
+
+.search-bar button {
+  padding: 10px 3px;
+  width: 30px; /* Further reduced explicit width */
+  min-width: 30px; /* Ensure it doesn't shrink below this size */
+  max-width: 30px; /* Ensure it doesn't grow beyond this size */
+  flex-shrink: 0; /* Prevent the button from shrinking */
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
