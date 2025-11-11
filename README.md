@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ## Sentiment Dashboard
 
 A full‑stack sentiment analytics dashboard built with a Node/Express + MongoDB backend and a React + Chart.js frontend. It ingests Amazon review CSVs and exposes analytics endpoints consumed by the UI.
@@ -75,12 +74,11 @@ curl http://localhost:5000/api/analytics/amazon_sentiment_overview
 - Start both apps in separate terminals for live reload:
   - Backend: `cd backend && npm run dev`
   - Frontend: `cd frontend && npm start`
+  - Sample Data: `samples`
 
 ### License
 MIT (or update as appropriate)
 
 
-=======
-# Sentiment-Dashboard
-Sentiment Dashboard is a full-stack web app using React, Node.js, Express, and MongoDB to visualize customer sentiment from Amazon reviews and live inputs. It analyzes data into Positive, Neutral, or Negative using heuristics, offers charts via Chart.js, and provides APIs for sentiment trends, analytics, and user insights.
->>>>>>> f9003dab951a6f0344bbf0f7f69303903b5b95ae
+
+
